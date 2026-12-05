@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="220" viewBox="0 0 820 220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+  <defs>
+    <pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000"/></pattern>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="s1"><rect x="0" y="62"  width="820" height="18"/></clipPath>
+    <clipPath id="s2"><rect x="0" y="96"  width="820" height="10"/></clipPath>
+    <clipPath id="s3"><rect x="0" y="118" width="820" height="22"/></clipPath>
+    <clipPath id="s4"><rect x="0" y="146" width="820" height="8"/></clipPath>
+    <text id="t" x="410" y="155" text-anchor="middle">cbhere</text>
+  </defs>
+  <style>
+    text { font-size: 130px; font-weight: 800; letter-spacing: -4px; }
+    .base { fill: #e6edf3; animation: flick 4s infinite steps(1); }
+    .r { fill: #ff2a6d; mix-blend-mode: screen; animation: rgbR 4s infinite steps(1); }
+    .c { fill: #05d9e8; mix-blend-mode: screen; animation: rgbC 4s infinite steps(1); }
+    .sl { opacity: 0; }
+    .tear { fill: #e6edf3; }
+    .a { animation: sA 4s infinite steps(1); }
+    .b { animation: sB 4s infinite steps(1); }
+    .d { animation: sC 4s infinite steps(1); }
+    .e { animation: sD 4s infinite steps(1); }
+    .scan { fill: url(#sl); opacity: .35; }
+    .roll { animation: roll 5s linear infinite; }
+
+    /* chromatic split: calm most of the time, bursts near the end of each loop */
+    @keyframes rgbR { 0%,78%,100% { transform: translate(-2px,0); } 80% { transform: translate(-5px,1px); } 83% { transform: translate(3px,-1px); } 86% { transform: translate(-6px,0); } 89% { transform: translate(-2px,0); } 93% { transform: translate(-4px,1px); } 95% { transform: translate(-2px,0); } }
+    @keyframes rgbC { 0%,78%,100% { transform: translate(2px,0); } 80% { transform: translate(5px,-1px); } 83% { transform: translate(-3px,1px); } 86% { transform: translate(6px,0); } 89% { transform: translate(2px,0); } 93% { transform: translate(4px,-1px); } 95% { transform: translate(2px,0); } }
+    @keyframes flick { 0%,84%,100% { opacity: 1; } 85% { opacity: .55; } 86% { opacity: 1; } 94% { opacity: .7; } 95% { opacity: 1; } }
+
+    /* horizontal slices tearing sideways */
+    @keyframes sA { 0%,79%,100% { opacity: 0; transform: none; } 80% { opacity: 1; transform: translateX(-38px); } 82% { opacity: 1; transform: translateX(22px); } 84% { opacity: 0; } 93% { opacity: 1; transform: translateX(-16px); } 95% { opacity: 0; } }
+    @keyframes sB { 0%,81%,100% { opacity: 0; transform: none; } 82% { opacity: 1; transform: translateX(46px); } 85% { opacity: 1; transform: translateX(-12px); } 87% { opacity: 0; } }
+    @keyframes sC { 0%,79%,100% { opacity: 0; transform: none; } 80% { opacity: 1; transform: translateX(18px); } 83% { opacity: 1; transform: translateX(-52px); } 86% { opacity: 1; transform: translateX(30px); } 88% { opacity: 0; } 94% { opacity: 1; transform: translateX(24px); } 96% { opacity: 0; } }
+    @keyframes sD { 0%,84%,100% { opacity: 0; transform: none; } 85% { opacity: 1; transform: translateX(-60px); } 87% { opacity: 1; transform: translateX(14px); } 89% { opacity: 0; } }
+
+    @keyframes roll { from { transform: translateY(-80px); } to { transform: translateY(240px); } }
+  </style>
+
+  <rect width="820" height="220" rx="14" fill="#0b0b14"/>
+
+  <use href="#t" class="r"/>
+  <use href="#t" class="c"/>
+  <use href="#t" class="base"/>
+
+  <g clip-path="url(#s1)" class="sl a"><rect width="820" height="220" fill="#0b0b14"/><use href="#t" class="tear"/></g>
+  <g clip-path="url(#s2)" class="sl b"><rect width="820" height="220" fill="#0b0b14"/><use href="#t" class="tear"/></g>
+  <g clip-path="url(#s3)" class="sl d"><rect width="820" height="220" fill="#0b0b14"/><use href="#t" class="tear"/></g>
+  <g clip-path="url(#s4)" class="sl e"><rect width="820" height="220" fill="#0b0b14"/><use href="#t" class="tear"/></g>
+
+  <rect class="scan" width="820" height="220" rx="14"/>
+  <rect class="roll" x="0" y="0" width="820" height="70" fill="url(#bar)"/>
+</svg>
