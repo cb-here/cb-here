@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+  <defs><pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000"/></pattern></defs>
+  <style>
+    text { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+    .r { fill: #ff2a6d; animation: gr 3s infinite steps(1); }
+    .c { fill: #05d9e8; animation: gc 3s infinite steps(1); }
+    @keyframes gr { 0%,90%,100% { transform: translate(-1px,0); } 92% { transform: translate(-4px,1px); } 95% { transform: translate(3px,-1px); } }
+    @keyframes gc { 0%,90%,100% { transform: translate(1px,0); } 92% { transform: translate(4px,-1px); } 95% { transform: translate(-3px,1px); } }
+  </style>
+  <rect x=".5" y=".5" width="167" height="43" rx="8" fill="#0b0b14" stroke="#e6edf3" stroke-opacity=".55"/>
+  <g text-anchor="middle"><text class="r" x="84" y="28">[ linkedin ]</text><text class="c" x="84" y="28">[ linkedin ]</text><text x="84" y="28" fill="#e6edf3">[ linkedin ]</text></g>
+  <rect width="168" height="44" rx="8" fill="url(#sl)" opacity=".35"/>
+</svg>
