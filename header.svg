@@ -1,54 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="220" viewBox="0 0 820 220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="200" viewBox="0 0 820 200">
   <defs>
-    <pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000"/></pattern>
-    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="s1"><rect x="0" y="62"  width="820" height="18"/></clipPath>
-    <clipPath id="s2"><rect x="0" y="96"  width="820" height="10"/></clipPath>
-    <clipPath id="s3"><rect x="0" y="118" width="820" height="22"/></clipPath>
-    <clipPath id="s4"><rect x="0" y="146" width="820" height="8"/></clipPath>
-    <text id="t" x="410" y="155" text-anchor="middle">cbhere</text>
+    <filter id="ink" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
   </defs>
   <style>
-    text { font-size: 130px; font-weight: 800; letter-spacing: -4px; }
-    .base { fill: #e6edf3; animation: flick 4s infinite steps(1); }
-    .r { fill: #ff2a6d; mix-blend-mode: screen; animation: rgbR 4s infinite steps(1); }
-    .c { fill: #05d9e8; mix-blend-mode: screen; animation: rgbC 4s infinite steps(1); }
-    .sl { opacity: 0; }
-    .tear { fill: #e6edf3; }
-    .a { animation: sA 4s infinite steps(1); }
-    .b { animation: sB 4s infinite steps(1); }
-    .d { animation: sC 4s infinite steps(1); }
-    .e { animation: sD 4s infinite steps(1); }
-    .scan { fill: url(#sl); opacity: .35; }
-    .roll { animation: roll 5s linear infinite; }
-
-    /* chromatic split: calm most of the time, bursts near the end of each loop */
-    @keyframes rgbR { 0%,78%,100% { transform: translate(-2px,0); } 80% { transform: translate(-5px,1px); } 83% { transform: translate(3px,-1px); } 86% { transform: translate(-6px,0); } 89% { transform: translate(-2px,0); } 93% { transform: translate(-4px,1px); } 95% { transform: translate(-2px,0); } }
-    @keyframes rgbC { 0%,78%,100% { transform: translate(2px,0); } 80% { transform: translate(5px,-1px); } 83% { transform: translate(-3px,1px); } 86% { transform: translate(6px,0); } 89% { transform: translate(2px,0); } 93% { transform: translate(4px,-1px); } 95% { transform: translate(2px,0); } }
-    @keyframes flick { 0%,84%,100% { opacity: 1; } 85% { opacity: .55; } 86% { opacity: 1; } 94% { opacity: .7; } 95% { opacity: 1; } }
-
-    /* horizontal slices tearing sideways */
-    @keyframes sA { 0%,79%,100% { opacity: 0; transform: none; } 80% { opacity: 1; transform: translateX(-38px); } 82% { opacity: 1; transform: translateX(22px); } 84% { opacity: 0; } 93% { opacity: 1; transform: translateX(-16px); } 95% { opacity: 0; } }
-    @keyframes sB { 0%,81%,100% { opacity: 0; transform: none; } 82% { opacity: 1; transform: translateX(46px); } 85% { opacity: 1; transform: translateX(-12px); } 87% { opacity: 0; } }
-    @keyframes sC { 0%,79%,100% { opacity: 0; transform: none; } 80% { opacity: 1; transform: translateX(18px); } 83% { opacity: 1; transform: translateX(-52px); } 86% { opacity: 1; transform: translateX(30px); } 88% { opacity: 0; } 94% { opacity: 1; transform: translateX(24px); } 96% { opacity: 0; } }
-    @keyframes sD { 0%,84%,100% { opacity: 0; transform: none; } 85% { opacity: 1; transform: translateX(-60px); } 87% { opacity: 1; transform: translateX(14px); } 89% { opacity: 0; } }
-
-    @keyframes roll { from { transform: translateY(-80px); } to { transform: translateY(240px); } }
+    .w { fill: none; stroke: #e5102a; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+         stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.6s ease-in-out .2s forwards; }
+    .u { fill: none; stroke: #e5102a; stroke-width: 4; stroke-linecap: round;
+         stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw .9s ease-out 2.6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
   </style>
-
-  <rect width="820" height="220" rx="14" fill="#0b0b14"/>
-
-  <use href="#t" class="r"/>
-  <use href="#t" class="c"/>
-  <use href="#t" class="base"/>
-
-  <g clip-path="url(#s1)" class="sl a"><rect width="820" height="220" fill="#0b0b14"/><use href="#t" class="tear"/></g>
-  <g clip-path="url(#s2)" class="sl b"><rect width="820" height="220" fill="#0b0b14"/><use href="#t" class="tear"/></g>
-  <g clip-path="url(#s3)" class="sl d"><rect width="820" height="220" fill="#0b0b14"/><use href="#t" class="tear"/></g>
-  <g clip-path="url(#s4)" class="sl e"><rect width="820" height="220" fill="#0b0b14"/><use href="#t" class="tear"/></g>
-
-  <rect class="scan" width="820" height="220" rx="14"/>
-  <rect class="roll" x="0" y="0" width="820" height="70" fill="url(#bar)"/>
+  <g filter="url(#ink)">
+    <path class="w" transform="translate(219 132)" d="M34.8046875 1.171875Q20.390625 1.171875 12.5390625 -7.412109375Q4.6875 -15.99609375 4.6875 -31.34765625Q4.6875 -47.05078125 12.59765625 -55.810546875Q20.5078125 -64.5703125 35.0390625 -64.5703125Q46.23046875 -64.5703125 53.5546875 -58.9453125Q60.87890625 -53.3203125 62.75390625 -43.41796875L46.171875 -42.59765625Q45.46875 -47.4609375 42.65625 -50.361328125Q39.84375 -53.26171875 34.6875 -53.26171875Q21.97265625 -53.26171875 21.97265625 -31.9921875Q21.97265625 -10.078125 34.921875 -10.078125Q39.609375 -10.078125 42.7734375 -13.037109375Q45.9375 -15.99609375 46.69921875 -21.85546875L63.22265625 -21.09375Q62.34375 -14.58984375 58.564453125 -9.4921875Q54.78515625 -4.39453125 48.6328125 -1.611328125Q42.48046875 1.171875 34.8046875 1.171875Z M133.1171875 -31.93359375Q133.1171875 -16.23046875 126.818359375 -7.529296875Q120.51953125 1.171875 108.80078125 1.171875Q102.0625 1.171875 97.140625 -1.7578125Q92.21875 -4.6875 89.58203125 -10.1953125H89.46484375Q89.46484375 -8.14453125 89.201171875 -4.5703125Q88.9375 -0.99609375 88.64453125 0.0H72.6484375Q73.1171875 -5.44921875 73.1171875 -14.47265625V-86.953125H89.58203125V-62.6953125L89.34765625 -52.3828125H89.58203125Q95.1484375 -64.5703125 109.85546875 -64.5703125Q121.10546875 -64.5703125 127.111328125 -56.044921875Q133.1171875 -47.51953125 133.1171875 -31.93359375ZM115.94921875 -31.93359375Q115.94921875 -42.71484375 112.78515625 -47.9296875Q109.62109375 -53.14453125 103.0 -53.14453125Q96.3203125 -53.14453125 92.833984375 -47.548828125Q89.34765625 -41.953125 89.34765625 -31.40625Q89.34765625 -21.328125 92.775390625 -15.703125Q96.203125 -10.078125 102.8828125 -10.078125Q115.94921875 -10.078125 115.94921875 -31.93359375Z M160.6484375 -50.7421875Q163.98828125 -58.0078125 169.02734375 -61.2890625Q174.06640625 -64.5703125 181.0390625 -64.5703125Q191.1171875 -64.5703125 196.5078125 -58.359375Q201.8984375 -52.1484375 201.8984375 -40.1953125V0.0H185.4921875V-35.5078125Q185.4921875 -52.20703125 174.18359375 -52.20703125Q168.20703125 -52.20703125 164.544921875 -47.080078125Q160.8828125 -41.953125 160.8828125 -33.92578125V0.0H144.41796875V-86.953125H160.8828125V-63.22265625Q160.8828125 -56.8359375 160.4140625 -50.7421875Z M241.67578125 1.171875Q227.37890625 1.171875 219.703125 -7.294921875Q212.02734375 -15.76171875 212.02734375 -31.9921875Q212.02734375 -47.6953125 219.8203125 -56.1328125Q227.61328125 -64.5703125 241.91015625 -64.5703125Q255.5625 -64.5703125 262.76953125 -55.517578125Q269.9765625 -46.46484375 269.9765625 -29.00390625V-28.53515625H229.3125Q229.3125 -19.27734375 232.740234375 -14.560546875Q236.16796875 -9.84375 242.49609375 -9.84375Q251.2265625 -9.84375 253.51171875 -17.40234375L269.0390625 -16.0546875Q262.30078125 1.171875 241.67578125 1.171875ZM241.67578125 -54.19921875Q235.875 -54.19921875 232.740234375 -50.15625Q229.60546875 -46.11328125 229.4296875 -38.84765625H254.0390625Q253.5703125 -46.5234375 250.34765625 -50.361328125Q247.125 -54.19921875 241.67578125 -54.19921875Z M280.45703125 0.0V-48.515625Q280.45703125 -53.73046875 280.310546875 -57.216796875Q280.1640625 -60.703125 279.98828125 -63.3984375H295.69140625Q295.8671875 -62.34375 296.16015625 -56.982421875Q296.453125 -51.62109375 296.453125 -49.86328125H296.6875Q299.08984375 -56.54296875 300.96484375 -59.267578125Q302.83984375 -61.9921875 305.41796875 -63.310546875Q307.99609375 -64.62890625 311.86328125 -64.62890625Q315.02734375 -64.62890625 316.9609375 -63.75V-49.98046875Q312.9765625 -50.859375 309.9296875 -50.859375Q303.77734375 -50.859375 300.349609375 -45.87890625Q296.921875 -40.8984375 296.921875 -31.11328125V0.0Z M351.11328125 1.171875Q336.81640625 1.171875 329.140625 -7.294921875Q321.46484375 -15.76171875 321.46484375 -31.9921875Q321.46484375 -47.6953125 329.2578125 -56.1328125Q337.05078125 -64.5703125 351.34765625 -64.5703125Q365.0 -64.5703125 372.20703125 -55.517578125Q379.4140625 -46.46484375 379.4140625 -29.00390625V-28.53515625H338.75Q338.75 -19.27734375 342.177734375 -14.560546875Q345.60546875 -9.84375 351.93359375 -9.84375Q360.6640625 -9.84375 362.94921875 -17.40234375L378.4765625 -16.0546875Q371.73828125 1.171875 351.11328125 1.171875ZM351.11328125 -54.19921875Q345.3125 -54.19921875 342.177734375 -50.15625Q339.04296875 -46.11328125 338.8671875 -38.84765625H363.4765625Q363.0078125 -46.5234375 359.78515625 -50.361328125Q356.5625 -54.19921875 351.11328125 -54.19921875Z"/>
+    <path class="u" d="M226 160 C320 150 470 148 600 156"/>
+  </g>
 </svg>
